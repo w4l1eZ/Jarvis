@@ -203,6 +203,69 @@
   @media (prefers-reduced-motion: reduce) {
     #fundo::after, .ponto, #estado::after { animation: none; }
   }
+
+  /* ================= modo limpo: só o núcleo, o nome e a instrução ================= */
+  header .sub, .relogio, .botoes-topo, #telemetria, .canto { display: none !important; }
+  header { justify-content: center; padding: calc(env(safe-area-inset-top) + 18px) 20px 0; }
+  .marca { text-align: center; }
+  .marca h1 { font-size: 15px; letter-spacing: .55em; margin-right: -.55em; opacity: .92; }
+  #palco { flex: 1 1 auto; justify-content: center; padding: 0 0 8vh; min-height: 0; }
+  #reator { width: min(78vw, 300px); height: min(78vw, 300px); }
+  body.alerta #reator { width: min(55vw, 200px); height: min(55vw, 200px); }
+  #estado { margin-top: 18px; font-size: 12px; letter-spacing: .42em; color: var(--apagado); transition: color .3s; }
+  #estado::after { display: none; }
+  body.ouvindo #estado, body.pensando #estado, body.falando #estado { color: var(--ciano-forte); }
+  #legenda { margin: 18px 28px 0; max-width: 520px; min-height: 66px; text-align: center; font: 500 16px/1.45 var(--hud);
+    color: rgba(215, 244, 255, .9); opacity: 0; transform: translateY(6px); transition: opacity .6s ease, transform .6s ease;
+    display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; pointer-events: none; }
+  #legenda.visivel { opacity: 1; transform: none; }
+  #legenda .ouvido { display: block; font-size: 13px; color: var(--apagado); margin-bottom: 4px; letter-spacing: .02em; }
+  #legenda.erro { color: var(--erro); }
+  #aviso { margin: 0 16px calc(env(safe-area-inset-bottom) + 34px); }
+
+  /* gaveta: histórico, teclado e ajustes, escondidos até puxar para cima */
+  #alca { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 6px); transform: translateX(-50%); z-index: 8;
+    width: 120px; height: 30px; border: none; background: none; padding: 0; display: flex; align-items: center; justify-content: center; }
+  #alca::before { content: ""; width: 42px; height: 4px; border-radius: 4px; background: rgba(95, 212, 255, .35);
+    box-shadow: 0 0 10px rgba(95, 212, 255, .35); transition: width .3s, background .3s; }
+  #alca:active::before { width: 56px; background: var(--ciano); }
+  #gaveta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 12; height: 82vh; display: flex; flex-direction: column;
+    background: rgba(4, 14, 24, .78); -webkit-backdrop-filter: blur(22px) saturate(140%); backdrop-filter: blur(22px) saturate(140%);
+    border-top: 1px solid var(--linha); border-radius: 22px 22px 0 0; box-shadow: 0 -10px 40px rgba(0, 0, 0, .5);
+    transform: translateY(105%); transition: transform .42s cubic-bezier(.2, .8, .2, 1);
+    padding-bottom: env(safe-area-inset-bottom); }
+  #gaveta.aberta { transform: none; }
+  #gaveta .puxador { flex: 0 0 auto; height: 26px; display: flex; align-items: center; justify-content: center; }
+  #gaveta .puxador::before { content: ""; width: 42px; height: 4px; border-radius: 4px; background: rgba(95, 212, 255, .4); }
+  #gaveta .barra { flex: 0 0 auto; display: flex; gap: 8px; align-items: center; padding: 0 16px 8px; }
+  #gaveta .barra .icone-botao { padding: 9px 12px; border-radius: 10px; white-space: nowrap; }
+  #gaveta .barra .espaco { flex: 1; }
+  #gaveta #conversa { flex: 1 1 auto; }
+  #gaveta .opcoes { padding-top: 6px; }
+  #gaveta form#digitar { padding-bottom: 10px; }
+  #veu { position: fixed; inset: 0; z-index: 11; background: rgba(0, 0, 0, .35); opacity: 0; pointer-events: none; transition: opacity .3s; }
+  #veu.visivel { opacity: 1; pointer-events: auto; }
+
+  /* anexo pendente (foto ou PDF) */
+  #anexo-chip { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 44px); z-index: 13;
+    display: none; align-items: center; gap: 8px; max-width: 82vw; padding: 7px 8px 7px 14px; border-radius: 999px;
+    background: rgba(8, 24, 38, .85); border: 1px solid var(--linha-forte); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    font: 500 14px/1 var(--hud); color: var(--texto); box-shadow: 0 0 18px rgba(95, 212, 255, .18); }
+  #anexo-chip.visivel { display: flex; animation: surgir .3s ease-out; }
+  body.gaveta-aberta #anexo-chip { bottom: calc(env(safe-area-inset-bottom) + 118px); }
+  #anexo-chip img { width: 26px; height: 26px; border-radius: 6px; object-fit: cover; }
+  #anexo-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #anexo-remover { border: none; background: rgba(255, 255, 255, .08); color: var(--texto); width: 24px; height: 24px; border-radius: 50%; font-size: 13px; }
+  #arquivo { display: none; }
+
+  /* bloqueio com Face ID */
+  #trava { position: fixed; inset: 0; z-index: 40; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+    background: rgba(2, 6, 12, .9); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
+  #trava.visivel { display: flex; }
+  #trava .cadeado { width: 74px; height: 74px; border-radius: 50%; border: 1px solid var(--linha-forte); display: flex; align-items: center;
+    justify-content: center; box-shadow: 0 0 26px rgba(95, 212, 255, .25), inset 0 0 18px rgba(95, 212, 255, .12); animation: pulsar 2s ease-in-out infinite; }
+  #trava .cadeado svg { width: 30px; height: 30px; stroke: var(--ciano-forte); fill: none; stroke-width: 1.6; }
+  #trava-msg { font: 600 12px/1.4 var(--hud); letter-spacing: .34em; color: var(--ciano); text-align: center; padding: 0 30px; }
 </style>
 </head>
 <body>
@@ -230,10 +293,6 @@
         <div class="hora" id="hora">--:--<small>:--</small></div>
         <div class="data" id="data"></div>
       </div>
-      <div class="botoes-topo">
-        <button class="icone-botao" id="btn-nova" title="Nova conversa">Nova</button>
-        <button class="icone-botao" id="btn-config" title="Configurações">⚙︎</button>
-      </div>
     </div>
   </header>
 
@@ -253,6 +312,7 @@
   <section id="palco">
     <button id="reator" aria-label="Falar com o Jarvis"><canvas id="esfera"></canvas></button>
     <div id="estado">Iniciando</div>
+    <div id="legenda" aria-live="polite"></div>
   </section>
 
   <div id="aviso">
@@ -261,16 +321,32 @@
     <button id="aviso-ouvir">OUVIR</button>
   </div>
 
-  <main id="conversa" aria-live="polite"></main>
-
-  <div class="opcoes">
-    <label><input type="checkbox" id="responder-voz" checked> Resposta em voz</label>
-    <button class="icone-botao" id="btn-ultimo">Último aviso</button>
-  </div>
-  <form id="digitar" autocomplete="off">
-    <div class="prompt"><input id="campo" placeholder="Comando para o Jarvis…" enterkeyhint="send"></div>
-    <button id="enviar" type="submit">ENVIAR</button>
-  </form>
+  <button id="alca" aria-label="Abrir histórico e teclado"></button>
+  <input type="file" id="arquivo" accept="image/*,application/pdf">
+  <div id="anexo-chip"><img id="anexo-mini" alt=""><span id="anexo-nome"></span><button id="anexo-remover" aria-label="Remover anexo">✕</button></div>
+  <section id="trava" aria-label="Bloqueado">
+    <div class="cadeado"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div>
+    <div id="trava-msg">Toque para desbloquear</div>
+  </section>
+  <div id="veu"></div>
+  <section id="gaveta" aria-hidden="true">
+    <div class="puxador"></div>
+    <div class="barra">
+      <button class="icone-botao" id="btn-nova" title="Nova conversa">Nova</button>
+      <button class="icone-botao" id="btn-ultimo">Último aviso</button>
+      <button class="icone-botao" id="btn-anexar" title="Enviar foto ou PDF">Anexar</button>
+      <span class="espaco"></span>
+      <button class="icone-botao" id="btn-config" title="Configurações">⚙︎</button>
+    </div>
+    <main id="conversa"></main>
+    <div class="opcoes">
+      <label><input type="checkbox" id="responder-voz" checked> Resposta em voz</label>
+    </div>
+    <form id="digitar" autocomplete="off">
+      <div class="prompt"><input id="campo" placeholder="Comando para o Jarvis…" enterkeyhint="send"></div>
+      <button id="enviar" type="submit">ENVIAR</button>
+    </form>
+  </section>
 
   <section id="config">
     <h2>CONFIGURAÇÃO</h2>
@@ -285,6 +361,10 @@
     <label class="linha"><input type="checkbox" id="cfg-boot"> Sequência de inicialização ao abrir</label>
     <label class="linha"><input type="checkbox" id="cfg-saudar"> Dizer “Olá, senhor” ao abrir</label>
     <label class="linha"><input type="checkbox" id="cfg-processando"> Dizer “Processando” enquanto pensa</label>
+    <label class="linha"><input type="checkbox" id="cfg-continua"> Conversa contínua (ouve de novo depois de responder)</label>
+    <label class="linha"><input type="checkbox" id="cfg-mic"> Manter o microfone pronto (pede permissão menos vezes)</label>
+    <label class="linha"><input type="checkbox" id="cfg-inclinar"> Efeito holográfico ao inclinar o iPhone</label>
+    <label class="linha"><input type="checkbox" id="cfg-faceid"> Desbloquear com Face ID</label>
     <div id="notif">
       <h3>NOTIFICAÇÕES DO JARVIS</h3>
       <div id="notif-status">Verificando…</div>
@@ -313,6 +393,10 @@
     get boot() { return localStorage.getItem("jarvis_boot") !== "0"; },
     get saudar() { return localStorage.getItem("jarvis_saudar") !== "0"; },
     get processando() { return localStorage.getItem("jarvis_processando") !== "0"; },
+    get continua() { return localStorage.getItem("jarvis_continua") !== "0"; },
+    get micPronto() { return localStorage.getItem("jarvis_mic") !== "0"; },
+    get inclinar() { return localStorage.getItem("jarvis_inclinar") !== "0"; },
+    get faceid() { return localStorage.getItem("jarvis_faceid") === "1"; },
   };
   let gravacao = null;           // gravação em andamento
   let ocupado = false;           // esperando o Jarvis
@@ -323,7 +407,7 @@
   let audioDestravado = false;
   let avisoAtual = null;
   const reduzir = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const ESTADO_LIVRE = "Aguardando comando";
+  const ESTADO_LIVRE = "Toque para falar";
 
   function definirEstado(classe, texto) {
     document.body.classList.remove("ouvindo", "pensando", "falando");
@@ -373,8 +457,6 @@
       const y = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - y * y), th = ouro * i;
       pts.push({ x: r * Math.cos(th), y, z: r * Math.sin(th), fase: Math.random() * Math.PI * 2 });
     }
-    const BARRAS = 72;
-    const barras = new Float32Array(BARRAS);
     let nivel = 0, angulo = 0, giroA = 0, giroB = 0, ultimo = performance.now();
     let envelope = null, nivelMic = 0, pulso = 0;
 
@@ -398,8 +480,21 @@
       return 0.04 + 0.03 * Math.sin(t * 1.2);   // respiração em repouso
     }
 
+    // Cor do núcleo por situação: ouvindo, pensando, falando, alerta; sucesso e erro piscam por um instante.
+    const PALETA = { livre: [95, 212, 255], ouvindo: [170, 240, 255], pensando: [160, 130, 255], alerta: [255, 176, 74],
+      sucesso: [70, 255, 170], erro: [255, 92, 92] };
+    const rgb = PALETA.livre.slice();
+    let sinal = null, sinalAte = 0, tx = 0, ty = 0;
+    function alvoCor(agora) {
+      if (sinal && agora < sinalAte) return PALETA[sinal];
+      const cl = document.body.classList;
+      if (cl.contains("alerta")) return PALETA.alerta;
+      if (cl.contains("ouvindo")) return PALETA.ouvindo;
+      if (cl.contains("pensando")) return PALETA.pensando;
+      return PALETA.livre;
+    }
     function cor(a) {
-      return document.body.classList.contains("alerta") ? "rgba(255,176,74," + a + ")" : "rgba(95,212,255," + a + ")";
+      return "rgba(" + Math.round(rgb[0]) + "," + Math.round(rgb[1]) + "," + Math.round(rgb[2]) + "," + a + ")";
     }
 
     function quadro(agora) {
@@ -415,74 +510,61 @@
       giroA += dt * (reduzir ? 0.02 : pensando ? 1.6 : 0.12 + nivel * 0.5);
       giroB -= dt * (reduzir ? 0.03 : pensando ? 2.4 : 0.2 + nivel * 0.8);
       pulso = Math.max(0, pulso - dt * 1.6);
+      const alvoRgb = alvoCor(agora);
+      for (let k = 0; k < 3; k++) rgb[k] += (alvoRgb[k] - rgb[k]) * Math.min(1, dt * 5);
+      const inc_ = movimento.valor();
+      tx += (inc_.x - tx) * Math.min(1, dt * 6); ty += (inc_.y - ty) * Math.min(1, dt * 6);
 
-      const W = canvas.width, cx = W / 2, cy = W / 2, e = W / 250;
+      const W = canvas.width, e = W / 250;
+      // Paralaxe: os anéis vão para um lado e a esfera para o outro, como um holograma.
+      const cx = W / 2 - tx * 7 * e, cy = W / 2 - ty * 7 * e, sx = W / 2 + tx * 5 * e, sy = W / 2 + ty * 5 * e;
       c.clearRect(0, 0, W, W);
 
       // halo
-      const R = W * 0.25 * (1 + 0.16 * nivel);
-      const halo = c.createRadialGradient(cx, cy, R * 0.2, cx, cy, R * 1.7);
+      const R = W * 0.27 * (1 + 0.14 * nivel);   // núcleo em destaque
+      const halo = c.createRadialGradient(sx, sy, R * 0.2, sx, sy, R * 1.7);
       halo.addColorStop(0, cor(0.10 + 0.22 * nivel));
       halo.addColorStop(1, cor(0));
       c.fillStyle = halo; c.fillRect(0, 0, W, W);
 
       c.lineCap = "butt";
-      // anel externo: marcações que giram devagar
-      const rA = W * 0.475;
-      c.save(); c.translate(cx, cy); c.rotate(giroA);
-      for (let i = 0; i < 120; i++) {
-        const longo = i % 10 === 0, ang = i / 120 * Math.PI * 2;
-        c.strokeStyle = cor(longo ? 0.75 : 0.28); c.lineWidth = (longo ? 1.6 : 1) * e;
-        c.beginPath();
-        c.moveTo(Math.cos(ang) * rA, Math.sin(ang) * rA);
-        c.lineTo(Math.cos(ang) * (rA - (longo ? 9 : 4) * e), Math.sin(ang) * (rA - (longo ? 9 : 4) * e));
-        c.stroke();
+      // Moldura "uau minimalista": um cometa de luz que orbita o núcleo deixando um rastro que some,
+      // uma escala fina de precisão por fora e dois traços internos girando ao contrário.
+      const rA = W * 0.44, rB = W * 0.375;
+      c.lineCap = "round";
+      // escala de precisão (72 marcas; as dos pontos cardeais um pouco maiores)
+      const giroEscala = giroA * 0.25;
+      c.strokeStyle = cor(0.10 + nivel * 0.18); c.lineWidth = 0.8 * e;
+      c.beginPath();
+      for (let i = 0; i < 72; i++) {
+        const a = giroEscala + i * Math.PI / 36, comp = (i % 18 === 0 ? 5 : 2.2) * e, r0 = rA + 6 * e;
+        c.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
+        c.lineTo(cx + Math.cos(a) * (r0 + comp), cy + Math.sin(a) * (r0 + comp));
       }
-      c.restore();
-
-      // arcos segmentados (giram ao contrário e se abrem com a voz)
-      const rB = W * 0.425;
-      c.save(); c.translate(cx, cy); c.rotate(giroB);
-      c.lineWidth = 3 * e;
-      for (let k = 0; k < 3; k++) {
-        const base = k * Math.PI * 2 / 3, abre = 0.55 + nivel * 0.9;
-        c.strokeStyle = cor(0.55 + nivel * 0.4);
-        c.beginPath(); c.arc(0, 0, rB, base, base + abre); c.stroke();
-        c.strokeStyle = cor(0.22);
-        c.beginPath(); c.arc(0, 0, rB, base + abre + 0.08, base + Math.PI * 2 / 3 - 0.08); c.stroke();
+      c.stroke();
+      // trilho do cometa
+      c.strokeStyle = cor(0.09 + nivel * 0.25); c.lineWidth = (0.9 + nivel * 0.8) * e;
+      c.beginPath(); c.arc(cx, cy, rA, 0, Math.PI * 2); c.stroke();
+      // cometa: rastro em degradê que termina numa cabeça luminosa
+      const cabeca = giroB * -1.4, rastro = pensando ? 2.8 : 1.5 + nivel * 1.2, PASSOS = 28;
+      for (let i = 0; i < PASSOS; i++) {
+        const f = (i + 1) / PASSOS;
+        c.strokeStyle = cor((pensando ? 0.95 : 0.8) * f * f);
+        c.lineWidth = (0.6 + 1.8 * f) * e;
+        c.beginPath(); c.arc(cx, cy, rA, cabeca - rastro * (1 - i / PASSOS), cabeca - rastro * (1 - f) + 0.002); c.stroke();
       }
-      c.restore();
-
-      // anel tracejado fino
-      c.save(); c.translate(cx, cy); c.rotate(-giroA * 1.7);
-      c.setLineDash([2 * e, 6 * e]); c.lineWidth = 1 * e; c.strokeStyle = cor(0.5);
-      c.beginPath(); c.arc(0, 0, W * 0.39, 0, Math.PI * 2); c.stroke();
-      c.setLineDash([]);
-      c.restore();
-
-      // varredura quando está pensando
-      if (pensando) {
-        c.save(); c.translate(cx, cy); c.rotate(t * 3.2);
-        const g = c.createLinearGradient(0, 0, W * 0.4, 0);
-        g.addColorStop(0, cor(0)); g.addColorStop(1, cor(0.35));
-        c.fillStyle = g;
-        c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, W * 0.385, -0.5, 0); c.closePath(); c.fill();
-        c.restore();
-      }
-
-      // espectro radial da voz
-      const rC = W * 0.335;
-      for (let i = 0; i < BARRAS; i++) {
-        const ruido = 0.55 + 0.45 * Math.sin(i * 1.7 + t * 11) * Math.sin(i * 0.63 - t * 5.3);
-        const alvoBarra = nivel > 0.08 ? nivel * ruido : 0.03;
-        barras[i] += (alvoBarra - barras[i]) * 0.35;
-        const ang = i / BARRAS * Math.PI * 2 - Math.PI / 2, comp = (2 + barras[i] * 18) * e;
-        c.strokeStyle = cor(0.25 + barras[i] * 0.7); c.lineWidth = 2 * e;
-        c.beginPath();
-        c.moveTo(cx + Math.cos(ang) * rC, cy + Math.sin(ang) * rC);
-        c.lineTo(cx + Math.cos(ang) * (rC + comp), cy + Math.sin(ang) * (rC + comp));
-        c.stroke();
-      }
+      const hx = cx + Math.cos(cabeca) * rA, hy = cy + Math.sin(cabeca) * rA;
+      const brilho = c.createRadialGradient(hx, hy, 0, hx, hy, 9 * e * (1 + nivel * 0.6));
+      brilho.addColorStop(0, "rgba(255,255,255,.95)"); brilho.addColorStop(0.25, cor(0.7)); brilho.addColorStop(1, cor(0));
+      c.fillStyle = brilho; c.beginPath(); c.arc(hx, hy, 9 * e * (1 + nivel * 0.6), 0, Math.PI * 2); c.fill();
+      // anel interno: dois traços opostos girando ao contrário do cometa
+      c.strokeStyle = cor(0.05); c.lineWidth = 0.8 * e;
+      c.beginPath(); c.arc(cx, cy, rB, 0, Math.PI * 2); c.stroke();
+      const gi = giroA * (pensando ? 1.8 : 1.2), arcoB = 0.55 + nivel * 0.5;
+      c.strokeStyle = cor(0.32 + nivel * 0.4); c.lineWidth = 1.5 * e;
+      c.beginPath(); c.arc(cx, cy, rB, gi, gi + arcoB); c.stroke();
+      c.beginPath(); c.arc(cx, cy, rB, gi + Math.PI, gi + Math.PI + arcoB); c.stroke();
+      c.lineCap = "butt";
 
       // onda de toque
       if (pulso > 0) {
@@ -491,26 +573,25 @@
       }
 
       // esfera de partículas
-      const ca = Math.cos(angulo), sa = Math.sin(angulo), inc = 0.35, ci = Math.cos(inc), si = Math.sin(inc);
-      const alerta = cl.contains("alerta");
+      const ca = Math.cos(angulo + tx * 0.6), sa = Math.sin(angulo + tx * 0.6), inc = 0.35 + ty * 0.45, ci = Math.cos(inc), si = Math.sin(inc);
       c.globalCompositeOperation = "lighter";
       for (const p of pts) {
         let x = p.x * ca + p.z * sa, z = -p.x * sa + p.z * ca, y = p.y;
         const y2 = y * ci - z * si; z = y * si + z * ci; y = y2;
         const onda = 1 + nivel * 0.10 * Math.sin(p.fase + t * 9);
-        const px = cx + x * R * onda, py = cy - y * R * onda;
+        const px = sx + x * R * onda, py = sy - y * R * onda;
         const prof = (z + 1) / 2;
         const raio = (0.6 + 1.7 * prof * prof) * e * (1 + 0.5 * nivel);
-        c.fillStyle = alerta
-          ? "rgba(255," + Math.round(150 + 60 * prof) + "," + Math.round(60 + 40 * prof) + "," + (0.18 + 0.72 * prof).toFixed(3) + ")"
-          : "rgba(" + Math.round(120 + 100 * prof) + "," + Math.round(200 + 45 * prof) + ",255," + (0.18 + 0.72 * prof).toFixed(3) + ")";
+        const claro = 0.15 + 0.45 * prof;   // pontos da frente mais claros
+        c.fillStyle = "rgba(" + Math.round(rgb[0] + (255 - rgb[0]) * claro) + "," + Math.round(rgb[1] + (255 - rgb[1]) * claro) + "," +
+          Math.round(rgb[2] + (255 - rgb[2]) * claro) + "," + (0.18 + 0.72 * prof).toFixed(3) + ")";
         c.beginPath(); c.arc(px, py, raio, 0, Math.PI * 2); c.fill();
       }
       // núcleo
-      const nucleo = c.createRadialGradient(cx, cy, 0, cx, cy, R * 0.35);
-      nucleo.addColorStop(0, alerta ? "rgba(255,230,190,.9)" : "rgba(225,250,255,.9)");
+      const nucleo = c.createRadialGradient(sx, sy, 0, sx, sy, R * 0.35);
+      nucleo.addColorStop(0, "rgba(" + Math.round(rgb[0] + (255 - rgb[0]) * 0.8) + "," + Math.round(rgb[1] + (255 - rgb[1]) * 0.8) + "," + Math.round(rgb[2] + (255 - rgb[2]) * 0.8) + ",.9)");
       nucleo.addColorStop(1, cor(0));
-      c.fillStyle = nucleo; c.beginPath(); c.arc(cx, cy, R * 0.35 * (1 + nivel * 0.4), 0, Math.PI * 2); c.fill();
+      c.fillStyle = nucleo; c.beginPath(); c.arc(sx, sy, R * 0.35 * (1 + nivel * 0.4), 0, Math.PI * 2); c.fill();
       c.globalCompositeOperation = "source-over";
     }
 
@@ -542,7 +623,8 @@
     ajustarTamanho();
     window.addEventListener("resize", ajustarTamanho);
     requestAnimationFrame(quadro);
-    return { prepararEnvelope, mic(v) { nivelMic = v; }, tocar() { pulso = 1; } };
+    return { prepararEnvelope, mic(v) { nivelMic = v; }, tocar() { pulso = 1; },
+      sinal(nome) { sinal = nome; sinalAte = performance.now() + 1700; pulso = 1; } };
   })();
 
   // ---------------------------------------------------------------- mensagens
@@ -581,16 +663,61 @@
       const b = document.createElement("button");
       b.className = "ouvir";
       b.textContent = "▶ REPRODUZIR";
-      b.onclick = () => { destravarAudio(); audioB64 ? tocarMp3(audioB64) : falarNoAparelho(texto); };
+      b.onclick = () => { destravarAudio(); responderEmVoz(texto, audioB64); };
       div.appendChild(document.createElement("br"));
       div.appendChild(b);
     } else {
       corpo.textContent = texto;
     }
     if (quem === "erro") sons.tocar("erro");
+    legenda(quem, texto);
     $("conversa").appendChild(div);
     $("conversa").scrollTop = $("conversa").scrollHeight;
   }
+
+  // Legenda sob o núcleo: o que ele ouviu e o que respondeu; some sozinha.
+  let legendaTimer = null, ultimoOuvido = "";
+  function legenda(quem, texto) {
+    const el = $("legenda");
+    if (quem === "eu") { ultimoOuvido = texto; return; }
+    clearTimeout(legendaTimer);
+    el.className = quem === "erro" ? "erro" : "";
+    el.textContent = "";
+    if (quem === "jarvis" && ultimoOuvido) {
+      const o = document.createElement("span"); o.className = "ouvido"; o.textContent = "“" + ultimoOuvido + "”"; el.appendChild(o);
+    }
+    el.appendChild(document.createTextNode(texto));
+    ultimoOuvido = "";
+    requestAnimationFrame(() => el.classList.add("visivel"));
+    const esconder = () => {
+      if (document.body.classList.contains("falando")) { legendaTimer = setTimeout(esconder, 1500); return; }
+      el.classList.remove("visivel");
+    };
+    legendaTimer = setTimeout(esconder, Math.min(25000, 6000 + texto.length * 55));
+  }
+
+  // Gaveta: puxar para cima (ou tocar na alça) mostra histórico, teclado e ajustes.
+  const gaveta = (() => {
+    const g = $("gaveta"), veu = $("veu");
+    function abrir() { document.body.classList.add("gaveta-aberta"); g.classList.add("aberta"); veu.classList.add("visivel"); g.setAttribute("aria-hidden", "false"); sons.tocar("toque");
+      $("conversa").scrollTop = $("conversa").scrollHeight; }
+    function fechar() { document.body.classList.remove("gaveta-aberta"); g.classList.remove("aberta"); veu.classList.remove("visivel"); g.setAttribute("aria-hidden", "true"); $("campo").blur(); }
+    $("alca").onclick = abrir;
+    veu.onclick = fechar;
+    let y0 = null, deBaixo = false;
+    document.addEventListener("touchstart", (e) => {
+      y0 = e.touches[0].clientY; deBaixo = y0 > window.innerHeight - 110;
+    }, { passive: true });
+    document.addEventListener("touchend", (e) => {
+      if (y0 === null) return;
+      const dy = e.changedTouches[0].clientY - y0;
+      const aberta = g.classList.contains("aberta");
+      if (!aberta && deBaixo && dy < -50) abrir();
+      else if (aberta && dy > 70 && (e.target.closest(".puxador, .barra") || $("conversa").scrollTop <= 0 && g.contains(e.target))) fechar();
+      y0 = null;
+    }, { passive: true });
+    return { abrir, fechar };
+  })();
 
   // ---------------------------------------------------------------- servidor
   async function chamar(acao, dados) {
@@ -624,7 +751,7 @@
 
   let ultimoPainel = 0;
   async function atualizarPainel() {
-    if (!cfg.url || !cfg.token) return;
+    if (!cfg.url || !cfg.token || !$("telemetria").offsetParent) return;   // painel escondido no modo limpo
     ultimoPainel = Date.now();
     const ini = performance.now();
     try {
@@ -720,22 +847,38 @@
     return ok;
   }
 
-  function tocarMp3(b64) {
+  // Toca as partes da resposta em sequência (a primeira chega pronta antes). Devolve true se tocou até o fim.
+  async function tocarAudios(lista) {
+    frases.parar();
+    definirEstado("falando", "Transmitindo");
+    for (const b64 of lista) {
+      const ok = await tocarParte(b64);
+      if (!ok) return false;
+    }
+    definirEstado("", ESTADO_LIVRE);
+    return true;
+  }
+  function tocarParte(b64) {
     return new Promise((resolve) => {
       const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
       const url = URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" }));
-      frases.parar();
       esfera.prepararEnvelope(bytes);
-      definirEstado("falando", "Transmitindo");
-      player.onended = player.onpause = () => { URL.revokeObjectURL(url); definirEstado("", ESTADO_LIVRE); resolve(); };
+      let acabou = false;
+      const fim = (ok) => { if (acabou) return; acabou = true; player.onended = player.onpause = null; URL.revokeObjectURL(url); resolve(ok); };
+      player.onended = () => fim(true);
+      player.onpause = () => { if (!player.ended) { const falava = document.body.classList.contains("falando"); fim(false); if (falava) definirEstado("", ESTADO_LIVRE); } };
       player.src = url;
-      player.play().catch(() => { definirEstado("", "Toque em reproduzir"); resolve(); });
+      player.play().catch((e) => {
+        if (acabou || (e && e.name === "AbortError")) { fim(false); return; }   // interrompido por um toque
+        definirEstado("", "Toque em reproduzir"); fim(false);
+      });
     });
   }
+  const tocarMp3 = (b64) => tocarAudios([b64]);
 
   function falarNoAparelho(texto) {
     // Plano B quando o Azure não está configurado: voz do próprio iPhone.
-    if (!window.speechSynthesis) return Promise.resolve();
+    if (!window.speechSynthesis) return Promise.resolve(false);
     return new Promise((resolve) => {
       const fala = new SpeechSynthesisUtterance(limparParaFala(texto).slice(0, 900));
       fala.lang = "pt-BR";
@@ -744,7 +887,8 @@
       const voz = speechSynthesis.getVoices().find((v) => v.lang === "pt-BR" && /Felipe|Daniel|Enhanced|Aprimorad/i.test(v.name))
         || speechSynthesis.getVoices().find((v) => v.lang === "pt-BR");
       if (voz) fala.voice = voz;
-      fala.onend = fala.onerror = () => { definirEstado("", ESTADO_LIVRE); resolve(); };
+      fala.onend = () => { definirEstado("", ESTADO_LIVRE); resolve(true); };
+      fala.onerror = () => { definirEstado("", ESTADO_LIVRE); resolve(false); };
       definirEstado("falando", "Transmitindo");
       speechSynthesis.speak(fala);
     });
@@ -754,17 +898,36 @@
     return String(t || "").replace(/https?:\/\/\S+/g, "o link").replace(/[#*_`>|~]/g, "").replace(/\s+/g, " ").trim();
   }
 
-  async function responderEmVoz(texto, audioB64) {
-    if (audioB64) return tocarMp3(audioB64);
+  async function responderEmVoz(texto, audios) {
+    const lista = audios ? [].concat(audios).filter(Boolean) : [];
+    if (lista.length) return tocarAudios(lista);
     return falarNoAparelho(texto);
   }
 
   // ---------------------------------------------------------------- gravação (WAV 16 kHz)
-  async function iniciarGravacao() {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    const ctx = new Ctx();
-    await ctx.resume();
+  // O microfone é aberto uma vez e fica pronto (sem captar) enquanto o app está aberto:
+  // assim o iPhone não pede permissão a cada toque.
+  const microfone = (() => {
+    let stream = null, ctx = null;
+    const vivo = () => stream && stream.getAudioTracks().some((t) => t.readyState === "live");
+    async function abrir() {
+      if (!vivo()) stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      stream.getAudioTracks().forEach((t) => { t.enabled = true; });
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!ctx || ctx.state === "closed") ctx = new Ctx();
+      if (ctx.state !== "running") await ctx.resume();
+      return { stream, ctx };
+    }
+    function soltar() {
+      if (!stream) return;
+      if (cfg.micPronto) stream.getAudioTracks().forEach((t) => { t.enabled = false; });   // pronto, sem captar
+      else { stream.getTracks().forEach((t) => t.stop()); stream = null; }
+    }
+    return { abrir, soltar };
+  })();
+
+  async function iniciarGravacao(esperaMs) {
+    const { stream, ctx } = await microfone.abrir();
     const fonte = ctx.createMediaStreamSource(stream);
     const proc = ctx.createScriptProcessor(4096, 1, 1);
     const g = { stream, ctx, fonte, proc, blocos: [], inicio: performance.now(), falou: false,
@@ -780,9 +943,10 @@
       if (agora - g.inicio < 350) { g.ruido += rms; g.amostrasRuido++; return; }   // calibra o ruído ambiente
       const limiar = Math.max(0.012, (g.amostrasRuido ? g.ruido / g.amostrasRuido : 0.004) * 3);
       if (rms >= limiar) { g.falou = true; g.ultimoSom = agora; }
-      if (!g.falou && agora - g.inicio > 7000) g.encerrar && g.encerrar("nada");
-      else if (g.falou && agora - g.ultimoSom > 1300) g.encerrar && g.encerrar("ok");
-      else if (agora - g.inicio > 30000) g.encerrar && g.encerrar("ok");
+      // Encerra após 1,6 s de silêncio; no máximo 55 s por fala (limite da transcrição do Azure).
+      if (!g.falou && agora - g.inicio > (esperaMs || 7000)) g.encerrar && g.encerrar("nada");
+      else if (g.falou && agora - g.ultimoSom > 1600) g.encerrar && g.encerrar("ok");
+      else if (agora - g.inicio > 55000) g.encerrar && g.encerrar("ok");
     };
     fonte.connect(proc);
     proc.connect(ctx.destination);
@@ -791,9 +955,8 @@
 
   function finalizarGravacao(g) {
     try { g.proc.disconnect(); g.fonte.disconnect(); } catch (_) {}
-    g.stream.getTracks().forEach((t) => t.stop());
+    microfone.soltar();
     const taxa = g.ctx.sampleRate;
-    g.ctx.close();
     let total = 0;
     g.blocos.forEach((b) => total += b.length);
     const tudo = new Float32Array(total);
@@ -834,50 +997,183 @@
   }
 
   // ---------------------------------------------------------------- fluxo principal
+  // Toque no núcleo: se ele estiver falando, para e já ouve (interromper); se estiver pensando,
+  // cancela a espera e ouve de novo; se estiver ouvindo, encerra e envia.
+  let pedidoAtual = 0;
   async function aoTocarReator() {
     destravarAudio();
+    movimento.pedir();
     esfera.tocar();
-    if (document.body.classList.contains("falando")) { pararFala(); if (!saudando) return; saudando = false; }
     if (gravacao) { gravacao.encerrar("ok"); return; }
-    if (ocupado) return;
+    if (document.body.classList.contains("falando")) { pararFala(); saudando = false; }
+    else if (ocupado) { pedidoAtual++; ocupado = false; frases.parar(); }
+    await ouvir(false);
+  }
+
+  async function ouvir(continuacao) {
     try {
-      gravacao = await iniciarGravacao();
+      gravacao = await iniciarGravacao(continuacao ? 6000 : 7000);
     } catch (e) {
-      adicionarMensagem("erro", "Sem acesso ao microfone. Permita o microfone para este app nos Ajustes do iPhone, ou escreva abaixo.");
+      gravacao = null;
+      if (!continuacao) adicionarMensagem("erro", "Sem acesso ao microfone. Permita o microfone para este app nos Ajustes do iPhone, ou escreva pela gaveta.");
+      definirEstado("", ESTADO_LIVRE);
       return;
     }
-    definirEstado("ouvindo", "Ouvindo");
+    if (continuacao) sons.tocar("toque");
+    definirEstado("ouvindo", continuacao ? "Pode falar" : "Ouvindo");
     const motivo = await new Promise((resolve) => { gravacao.encerrar = resolve; });
     const wav = finalizarGravacao(gravacao);
     gravacao = null;
+    if (motivo === "nada") { definirEstado("", continuacao ? ESTADO_LIVRE : "Nada captado"); return; }
     sons.tocar("ouvido");
-    if (motivo === "nada") { definirEstado("", "Nada captado"); return; }
-    await enviar({ audio_wav: wav, quer_audio: true });
+    const dados = { audio_wav: wav, quer_audio: true };
+    if (anexos.pendente()) dados.anexo = anexos.tirar();
+    await enviar(dados);
   }
 
   async function enviar(dados) {
+    const meu = ++pedidoAtual;
     ocupado = true;
-    definirEstado("pensando", "Processando");
-    let repetir = null;
-    if (dados.quer_audio && cfg.processando) {
-      // Diz "Processando." agora e repete a cada 7 segundos até a resposta chegar.
-      frases.tocar("processando");
-      repetir = setInterval(() => { if (ocupado) frases.tocar("processando"); }, 7000);
-    }
+    definirEstado("pensando", dados.anexo ? "Analisando" : "Processando");
+    // Diz "Processando." uma única vez, logo ao enviar.
+    if (dados.quer_audio && cfg.processando) frases.tocar("processando");
     try {
-      const r = await chamar("conversar", dados).finally(() => { clearInterval(repetir); frases.parar(); });
-      if (r.ouvido) adicionarMensagem("eu", r.ouvido);
+      const r = await chamar("conversar", dados).finally(() => { if (meu === pedidoAtual) frases.parar(); });
+      if (meu !== pedidoAtual) return;   // cancelado com um toque
+      if (r.ouvido) adicionarMensagem("eu", (dados.anexo ? "📎 " : "") + r.ouvido);
       sons.tocar("chegou");
-      adicionarMensagem("jarvis", r.texto, r.audio);
+      if (r.sucesso) esfera.sinal("sucesso");
+      const audios = r.audios || (r.audio ? [r.audio] : null);
+      adicionarMensagem("jarvis", r.texto, audios);
       ocupado = false;
-      if (dados.quer_audio) await responderEmVoz(r.texto, r.audio);
-      else definirEstado("", ESTADO_LIVRE);
+      if (dados.quer_audio) {
+        const ouviuTudo = await responderEmVoz(r.texto, audios);
+        // Conversa contínua: depois de responder a uma pergunta falada, ouve de novo por alguns segundos.
+        if (ouviuTudo && cfg.continua && dados.audio_wav && meu === pedidoAtual && !gravacao && !ocupado && !document.hidden) ouvir(true);
+      } else definirEstado("", ESTADO_LIVRE);
     } catch (e) {
+      if (meu !== pedidoAtual) return;
       ocupado = false;
+      esfera.sinal("erro");
       adicionarMensagem("erro", e.message || String(e));
       definirEstado("", ESTADO_LIVRE);
     }
   }
+
+  // ---------------------------------------------------------------- anexos (foto ou PDF)
+  const anexos = (() => {
+    let atual = null;
+    const ler = (arquivo) => new Promise((ok, falha) => {
+      const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = falha; r.readAsDataURL(arquivo);
+    });
+    async function reduzirFoto(arquivo) {
+      // Fotos do iPhone são enormes: reduz para no máximo 1600 px (o Jarvis enxerga bem e o envio fica rápido).
+      const url = URL.createObjectURL(arquivo);
+      try {
+        const img = await new Promise((ok, falha) => { const i = new Image(); i.onload = () => ok(i); i.onerror = falha; i.src = url; });
+        const escala = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+        const cv = document.createElement("canvas");
+        cv.width = Math.round(img.naturalWidth * escala); cv.height = Math.round(img.naturalHeight * escala);
+        cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+        const dataUrl = cv.toDataURL("image/jpeg", 0.85);
+        return { mime: "image/jpeg", dados: dataUrl.split(",")[1], mini: dataUrl };
+      } finally { URL.revokeObjectURL(url); }
+    }
+    async function escolher(arquivo) {
+      if (!arquivo) return;
+      try {
+        if (arquivo.type === "application/pdf" || /\.pdf$/i.test(arquivo.name)) {
+          if (arquivo.size > 20 * 1024 * 1024) throw new Error("PDF grande demais (máximo de 20 MB).");
+          atual = { mime: "application/pdf", dados: await ler(arquivo), nome: arquivo.name || "documento.pdf" };
+          $("anexo-mini").removeAttribute("src"); $("anexo-mini").style.display = "none";
+        } else {
+          const foto = await reduzirFoto(arquivo);
+          atual = { mime: foto.mime, dados: foto.dados, nome: (arquivo.name || "foto").replace(/\.\w+$/, "") + ".jpg" };
+          $("anexo-mini").src = foto.mini; $("anexo-mini").style.display = "";
+        }
+        $("anexo-nome").textContent = atual.mime === "application/pdf" ? "📄 " + atual.nome : "Foto pronta";
+        $("anexo-chip").classList.add("visivel");
+        sons.tocar("chegou");
+        definirEstado("", "Pergunte sobre o anexo");
+      } catch (e) {
+        atual = null;
+        adicionarMensagem("erro", e.message || "Não consegui abrir esse arquivo.");
+      }
+    }
+    function limpar() { atual = null; $("anexo-chip").classList.remove("visivel"); $("arquivo").value = ""; }
+    function tirar() { const a = atual; limpar(); return a; }
+    $("btn-anexar").onclick = () => { destravarAudio(); $("arquivo").click(); };
+    $("arquivo").onchange = (e) => escolher(e.target.files && e.target.files[0]);
+    $("anexo-remover").onclick = () => { limpar(); definirEstado("", ESTADO_LIVRE); };
+    return { pendente: () => !!atual, tirar };
+  })();
+
+  // ---------------------------------------------------------------- movimento (efeito holográfico ao inclinar)
+  const movimento = (() => {
+    let x = 0, y = 0, pedido = false, ligado = false;
+    function ligar() {
+      if (ligado) return; ligado = true;
+      window.addEventListener("deviceorientation", (e) => {
+        if (e.beta == null || !cfg.inclinar) { x = y = 0; return; }
+        x = Math.max(-1, Math.min(1, (e.gamma || 0) / 25));
+        y = Math.max(-1, Math.min(1, ((e.beta || 0) - 50) / 25));
+      });
+    }
+    function pedir() {   // o iPhone só libera o sensor depois de um toque
+      if (!cfg.inclinar || pedido) return;
+      pedido = true;
+      const D = window.DeviceOrientationEvent;
+      if (D && typeof D.requestPermission === "function") D.requestPermission().then((r) => { if (r === "granted") ligar(); }).catch(() => {});
+      else if (D) ligar();
+    }
+    return { pedir, valor: () => (cfg.inclinar && !reduzir ? { x, y } : { x: 0, y: 0 }) };
+  })();
+
+  // ---------------------------------------------------------------- bloqueio com Face ID (chave de acesso do iPhone)
+  const bloqueio = (() => {
+    const CHAVE = "jarvis_passkey";
+    const aleatorio = (n) => crypto.getRandomValues(new Uint8Array(n));
+    const paraB64 = (buf) => btoa(String.fromCharCode.apply(null, new Uint8Array(buf)));
+    const deB64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+    const suportado = () => !!(window.PublicKeyCredential && navigator.credentials && location.hostname);
+    const ativo = () => cfg.faceid && !!localStorage.getItem(CHAVE);
+    let exigindo = null;
+    async function cadastrar() {
+      const cred = await navigator.credentials.create({ publicKey: {
+        challenge: aleatorio(32), rp: { name: "J.A.R.V.I.S.", id: location.hostname },
+        user: { id: aleatorio(16), name: "jarvis", displayName: "J.A.R.V.I.S." },
+        pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+        authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required", residentKey: "preferred" },
+        timeout: 60000 } });
+      localStorage.setItem(CHAVE, paraB64(cred.rawId));
+    }
+    function verificar() {
+      return navigator.credentials.get({ publicKey: { challenge: aleatorio(32), rpId: location.hostname,
+        allowCredentials: [{ type: "public-key", id: deB64(localStorage.getItem(CHAVE)), transports: ["internal"] }],
+        userVerification: "required", timeout: 60000 } }).then(() => true, () => false);
+    }
+    // Mostra a tela de bloqueio e só resolve depois do Face ID (o iPhone exige um toque para pedir o rosto).
+    function exigir() {
+      if (!ativo()) return Promise.resolve();
+      if (exigindo) return exigindo;
+      const t = $("trava");
+      t.classList.add("visivel");
+      $("trava-msg").textContent = "Toque para desbloquear";
+      exigindo = new Promise((resolve) => {
+        t.onclick = async () => {
+          destravarAudio();
+          const pedidoFace = verificar();   // chamado direto no toque
+          $("trava-msg").textContent = "Verificando";
+          if (await pedidoFace) {
+            t.classList.remove("visivel"); t.onclick = null; exigindo = null;
+            sons.tocar("chegou"); resolve();
+          } else $("trava-msg").textContent = "Não reconhecido. Toque para tentar de novo";
+        };
+      });
+      return exigindo;
+    }
+    return { suportado, ativo, cadastrar, exigir, desligar: () => localStorage.removeItem(CHAVE) };
+  })();
 
   // ---------------------------------------------------------------- avisos
   async function carregarAviso(id) {
@@ -904,7 +1200,7 @@
     $("aviso").classList.remove("visivel");
     document.body.classList.remove("alerta");
     adicionarMensagem("jarvis", avisoAtual.aviso.relatorio || avisoAtual.aviso.fala, avisoAtual.audio);
-    responderEmVoz(avisoAtual.aviso.fala, avisoAtual.audio);
+    responderEmVoz(avisoAtual.aviso.fala, avisoAtual.audio);   // aceita um áudio ou uma lista
   };
 
   // ---------------------------------------------------------------- configuração
@@ -915,6 +1211,10 @@
     $("cfg-boot").checked = cfg.boot;
     $("cfg-saudar").checked = cfg.saudar;
     $("cfg-processando").checked = cfg.processando;
+    $("cfg-continua").checked = cfg.continua;
+    $("cfg-mic").checked = cfg.micPronto;
+    $("cfg-inclinar").checked = cfg.inclinar;
+    $("cfg-faceid").checked = bloqueio.ativo();
     $("config-status").textContent = "";
     $("config").classList.add("visivel");
     notificacoes.mostrarEstado();
@@ -923,6 +1223,22 @@
   $("cfg-boot").onchange = (e) => localStorage.setItem("jarvis_boot", e.target.checked ? "1" : "0");
   $("cfg-saudar").onchange = (e) => localStorage.setItem("jarvis_saudar", e.target.checked ? "1" : "0");
   $("cfg-processando").onchange = (e) => localStorage.setItem("jarvis_processando", e.target.checked ? "1" : "0");
+  $("cfg-continua").onchange = (e) => localStorage.setItem("jarvis_continua", e.target.checked ? "1" : "0");
+  $("cfg-mic").onchange = (e) => { localStorage.setItem("jarvis_mic", e.target.checked ? "1" : "0"); microfone.soltar(); };
+  $("cfg-inclinar").onchange = (e) => { localStorage.setItem("jarvis_inclinar", e.target.checked ? "1" : "0"); if (e.target.checked) movimento.pedir(); };
+  $("cfg-faceid").onchange = async (e) => {
+    const st = $("config-status");
+    if (!e.target.checked) { localStorage.setItem("jarvis_faceid", "0"); bloqueio.desligar(); st.textContent = "Face ID desligado."; return; }
+    if (!bloqueio.suportado()) { e.target.checked = false; st.style.color = "var(--erro)"; st.textContent = "Este aparelho não oferece Face ID para o app."; return; }
+    try {
+      await bloqueio.cadastrar();
+      localStorage.setItem("jarvis_faceid", "1");
+      st.style.color = "var(--ciano)"; st.textContent = "Face ID ativado. O Jarvis vai pedir o seu rosto ao abrir.";
+    } catch (err) {
+      e.target.checked = false; localStorage.setItem("jarvis_faceid", "0");
+      st.style.color = "var(--erro)"; st.textContent = "Não consegui ativar o Face ID (" + (err.name || err) + "). Confira se as Chaves (iCloud) estão ligadas.";
+    }
+  };
 
   $("salvar").onclick = async () => {
     const url = $("cfg-url").value.trim();
@@ -1045,8 +1361,10 @@
     sons.tocar("toque");
     $("campo").value = "";
     $("campo").blur();
-    adicionarMensagem("eu", texto);
-    enviar({ texto, quer_audio: $("responder-voz").checked });
+    const dados = { texto, quer_audio: $("responder-voz").checked };
+    if (anexos.pendente()) dados.anexo = anexos.tirar();
+    adicionarMensagem("eu", (dados.anexo ? "📎 " : "") + texto);
+    enviar(dados);
   });
   $("btn-nova").onclick = async () => {
     destravarAudio(); sons.tocar("toque");
@@ -1074,6 +1392,7 @@
       if (!pular) await esperar(300);
     }
     const div = document.createElement("div"); div.className = "ok"; div.textContent = saudacao(); linhasEl.appendChild(div);
+    if (bloqueio.ativo()) { await bloqueio.exigir(); tocou = true; }   // o toque do Face ID já libera o som
     if (cfg.saudar && !frases.pronto()) await Promise.race([frases.atualizar(), esperar(6000)]);
     if (cfg.saudar && frases.pronto()) {   // sem áudio disponível (servidor antigo, sem voz): não espera toque
       let ok = await saudar();
@@ -1097,8 +1416,15 @@
   // Ao voltar para o app depois de um tempo fora, cumprimenta de novo.
   let saiuEm = 0;
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) { saiuEm = Date.now(); frases.parar(); return; }
-    if (saiuEm && Date.now() - saiuEm > 60000 && $("boot").classList.contains("fim")) saudar();
+    if (document.hidden) {
+      saiuEm = Date.now(); frases.parar();
+      if (gravacao) gravacao.encerrar("nada");
+      return;
+    }
+    const fora = saiuEm ? Date.now() - saiuEm : 0;
+    if (!$("boot").classList.contains("fim")) return;
+    if (fora > 5 * 60000 && bloqueio.ativo()) bloqueio.exigir().then(() => saudar());   // pede o rosto de novo
+    else if (fora > 60000) saudar();
   });
 
   if (!cfg.url || !cfg.token) { $("boot").classList.add("fim"); abrirConfig(); definirEstado("", ESTADO_LIVRE); }
